@@ -1,0 +1,61 @@
+// Online C++ compiler to run C++ program online
+#include <iostream>
+using namespace std;
+template <typename T>
+
+class SmartPointer {
+
+    public:
+    
+        T* ptr;
+
+        T operator * () {
+            return *ptr;
+        }
+
+        T** operator & () {
+            return &ptr;
+        }
+};
+
+template <typename T>
+class SharedPointer: public SmartPointer<T> {
+    
+    private:
+        int* ref_count;
+    
+    public:
+        SharedPointer(T data) {
+             this->ptr = new T(data);
+             ref_count = new int(1);
+        }
+
+        int* get_ref_count() {
+            return ref_count;
+        }
+
+        SharedPointer(const SharedPointer & x) {
+            this->ptr = x->ptr;
+            ref_count = x->ref_count;
+            *ref_count = *ref_count + 1;
+        }
+        
+        T& operator = (const SharedPointer & x) {
+            this->ptr = x->ptr;
+            ref_count = x->ref_count;
+            *ref_count = *ref_count + 1;
+            return *this;
+        }
+    
+        ~SharedPointer() {
+            ref_count--;
+            if (ref_count == 0) {
+                delete this->ptr;
+            }
+        }
+};
+
+int main() {
+
+    return 0;
+}
